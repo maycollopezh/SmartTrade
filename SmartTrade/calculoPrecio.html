@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>SmartTrade - Calculadora de Precios</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec5b",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102216",
+                        "text-light-primary": "#0d1b12",
+                        "text-dark-primary": "#e7f3eb",
+                        "text-light-secondary": "#4c9a66",
+                        "text-dark-secondary": "#a2c9b0",
+                        "border-light": "#cfe7d7",
+                        "border-dark": "#2a4d36",
+                        "surface-light": "#f8fcf9",
+                        "surface-dark": "#142c1c",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            font-size: 24px;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark font-display text-text-light-primary dark:text-text-dark-primary">
+    <div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+        <div class="layout-container flex h-full grow flex-col">
+            <header
+                class="flex items-center justify-between whitespace-nowrap border-b border-solid border-border-light dark:border-border-dark px-6 sm:px-10 lg:px-20 py-3 bg-surface-light dark:bg-surface-dark">
+                <div class="flex items-center gap-4">
+                    <div class="size-6 text-primary">
+                        <svg fill="currentColor" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                            <path clip-rule="evenodd"
+                                d="M12.0799 24L4 19.2479L9.95537 8.75216L18.04 13.4961L18.0446 4H29.9554L29.96 13.4961L38.0446 8.75216L44 19.2479L35.92 24L44 28.7521L38.0446 39.2479L29.96 34.5039L29.9554 44H18.0446L18.04 34.5039L9.95537 39.2479L4 28.7521L12.0799 24Z"
+                                fill-rule="evenodd"></path>
+                        </svg>
+                    </div>
+                    <h2
+                        class="text-lg font-bold leading-tight tracking-[-0.015em] text-text-light-primary dark:text-text-dark-primary">
+                        SmartTrade</h2>
+                </div>
+                <nav class="hidden md:flex flex-1 justify-center items-center gap-9">
+                    <a class="text-sm font-medium leading-normal text-text-light-primary dark:text-text-dark-primary"
+                        href="#">Productos</a>
+                    <a class="text-sm font-medium leading-normal text-text-light-primary dark:text-text-dark-primary"
+                        href="#">Calculadora</a>
+                    <a class="text-sm font-medium leading-normal text-text-light-primary dark:text-text-dark-primary"
+                        href="#">Análisis</a>
+                    <a class="text-sm font-medium leading-normal text-text-light-primary dark:text-text-dark-primary"
+                        href="#">Convertidor</a>
+                </nav>
+                <div class="flex items-center gap-4">
+                    <button
+                        class="hidden sm:flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-text-light-primary text-sm font-bold leading-normal tracking-[0.015em]">
+                        <span class="truncate">Mi Cuenta</span>
+                    </button>
+                    <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10"
+                        data-alt="User avatar image"
+                        style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCyjX1J7u8pmoVZ0bC7OKQtKgzqkBgqe5KiQVME_I0RFtuHhAbsCu34CMdPaq3UwxDcIxGKZiWvNEt9puoBBvT9Z6vNiIochduveo3HOkSaXOLRo5Fd0ds1Wfgfhmw6BbnG8zaLs9K4zM-lNMQIui7TzWVdvNng3UoqFoXXu_FUtvYX0iQG88Yh02F_JfVO8DT65WctxyGiDwyNbh8V41Cqn9k5xaQv-0ayLJB8bW1GCBfUmA4HI3oA4YC8Qu4cnSEVd5HpLDJozFc");'>
+                    </div>
+                </div>
+            </header>
+            <main class="flex flex-1 justify-center py-8 sm:py-12 px-4 sm:px-6 lg:px-8">
+                <div class="layout-content-container flex flex-col w-full max-w-5xl flex-1 gap-8">
+                    <div class="flex flex-wrap justify-between items-start gap-4 p-4">
+                        <div class="flex min-w-72 flex-col gap-2">
+                            <p
+                                class="text-3xl md:text-4xl font-black leading-tight tracking-[-0.033em] text-text-light-primary dark:text-text-dark-primary">
+                                Calculadora de Precios de Venta</p>
+                            <p
+                                class="text-base font-normal leading-normal text-text-light-secondary dark:text-text-dark-secondary">
+                                Ingrese un porcentaje de ganancia global para calcular los precios sugeridos para sus
+                                productos.</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-col lg:flex-row gap-8 px-4">
+                        <div class="w-full lg:w-1/3 flex flex-col gap-6">
+                            <div
+                                class="bg-surface-light dark:bg-surface-dark p-6 rounded-xl border border-border-light dark:border-border-dark">
+                                <h2
+                                    class="text-xl font-bold leading-tight tracking-[-0.015em] pb-4 text-text-light-primary dark:text-text-dark-primary">
+                                    Definir Margen Global</h2>
+                                <div class="flex flex-col gap-4">
+                                    <label class="flex flex-col w-full">
+                                        <p
+                                            class="text-sm font-medium leading-normal pb-2 text-text-light-primary dark:text-text-dark-primary">
+                                            Porcentaje de Ganancia (%)</p>
+                                        <input
+                                            class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-text-light-primary dark:text-text-dark-primary focus:outline-0 focus:ring-0 border border-border-light dark:border-border-dark bg-background-light dark:bg-background-dark focus:border-primary h-14 placeholder:text-text-light-secondary dark:placeholder:text-text-dark-secondary p-[15px] text-base font-normal leading-normal"
+                                            placeholder="Ej: 25" type="number" value="30" />
+                                    </label>
+                                    <button
+                                        class="flex min-w-[84px] w-full cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-5 bg-primary text-text-light-primary text-base font-bold leading-normal tracking-[0.015em]">
+                                        <span class="truncate">Calcular precios sugeridos</span>
+                                    </button>
+                                </div>
+                            </div>
+                            <div
+                                class="p-6 rounded-xl flex items-center justify-center bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark">
+                                <div class="w-full max-w-[250px]">
+                                    <svg class="h-auto w-full text-primary" fill="none" viewBox="0 0 254 216"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <rect fill="#102216" height="159.273" rx="12"
+                                            transform="matrix(0.965926 -0.258819 0.258819 0.965926 0 54.3828)"
+                                            width="216" x="8.09473" y="10.876"></rect>
+                                        <rect class="dark:text-text-dark-primary text-text-light-primary"
+                                            fill="currentColor" fill-opacity="0.1" height="135.273" rx="4"
+                                            transform="matrix(0.965926 -0.258819 0.258819 0.965926 12 50.3828)"
+                                            width="192" x="19.0947" y="22.876"></rect>
+                                        <g class="dark:text-text-dark-secondary text-text-light-secondary"
+                                            fill="currentColor">
+                                            <rect height="8" rx="2"
+                                                transform="matrix(0.965926 -0.258819 0.258819 0.965926 38.3906 59.4414)"
+                                                width="120" x="38.3906" y="59.4414"></rect>
+                                            <rect height="8" rx="2"
+                                                transform="matrix(0.965926 -0.258819 0.258819 0.965926 33.3906 79.4414)"
+                                                width="80" x="33.3906" y="79.4414"></rect>
+                                        </g>
+                                        <g class="text-primary" fill="currentColor">
+                                            <circle cx="166.863" cy="148.455" r="12"></circle>
+                                            <path
+                                                d="M166.863 166.455C156.91 166.455 148.863 174.502 148.863 184.455V192.455H184.863V184.455C184.863 174.502 176.816 166.455 166.863 166.455Z">
+                                            </path>
+                                        </g>
+                                        <path class="dark:text-text-dark-primary text-text-light-primary"
+                                            d="M190.155 106.333C191.821 104.667 194.179 104.667 195.845 106.333L236.845 147.333C239.501 150 237.643 154.5 233.69 154.5H198C195.791 154.5 194 152.709 194 150.5V113.804C194 110.916 192.488 108.23 190.155 106.333Z"
+                                            fill="currentColor"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="w-full lg:w-2/3 flex flex-col gap-6">
+                            <div
+                                class="bg-surface-light dark:bg-surface-dark p-4 sm:p-6 rounded-xl border border-border-light dark:border-border-dark">
+                                <h2
+                                    class="text-xl font-bold leading-tight tracking-[-0.015em] px-2 pb-4 text-text-light-primary dark:text-text-dark-primary">
+                                    Precios Sugeridos por Producto</h2>
+                                <div class="overflow-x-auto">
+                                    <table class="w-full text-left">
+                                        <thead>
+                                            <tr class="border-b border-border-light dark:border-border-dark">
+                                                <th
+                                                    class="p-3 text-sm font-semibold text-text-light-secondary dark:text-text-dark-secondary">
+                                                    Producto</th>
+                                                <th
+                                                    class="p-3 text-sm font-semibold text-text-light-secondary dark:text-text-dark-secondary text-right">
+                                                    Inversión (Bs)</th>
+                                                <th
+                                                    class="p-3 text-sm font-semibold text-text-light-secondary dark:text-text-dark-secondary text-right">
+                                                    Unidades</th>
+                                                <th
+                                                    class="p-3 text-sm font-semibold text-text-light-secondary dark:text-text-dark-secondary text-right">
+                                                    Margen (%)</th>
+                                                <th
+                                                    class="p-3 text-sm font-semibold text-text-light-secondary dark:text-text-dark-secondary text-right">
+                                                    Precio Final (Bs)</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr
+                                                class="border-b border-border-light dark:border-border-dark hover:bg-background-light dark:hover:bg-background-dark transition-colors duration-200">
+                                                <td
+                                                    class="p-3 text-sm font-medium text-text-light-primary dark:text-text-dark-primary">
+                                                    Camisa de Algodón</td>
+                                                <td
+                                                    class="p-3 text-sm text-right text-text-light-primary dark:text-text-dark-primary">
+                                                    1200.00</td>
+                                                <td
+                                                    class="p-3 text-sm text-right text-text-light-primary dark:text-text-dark-primary">
+                                                    20</td>
+                                                <td
+                                                    class="p-3 text-sm text-right text-text-light-primary dark:text-text-dark-primary">
+                                                    30%</td>
+                                                <td class="p-3 text-sm font-bold text-right text-primary">78.00</td>
+                                            </tr>
+                                            <tr
+                                                class="border-b border-border-light dark:border-border-dark hover:bg-background-light dark:hover:bg-background-dark transition-colors duration-200">
+                                                <td
+                                                    class="p-3 text-sm font-medium text-text-light-primary dark:text-text-dark-primary">
+                                                    Pantalones Vaqueros</td>
+                                                <td
+                                                    class="p-3 text-sm text-right text-text-light-primary dark:text-text-dark-primary">
+                                                    2500.00</td>
+                                                <td
+                                                    class="p-3 text-sm text-right text-text-light-primary dark:text-text-dark-primary">
+                                                    15</td>
+                                                <td
+                                                    class="p-3 text-sm text-right text-text-light-primary dark:text-text-dark-primary">
+                                                    30%</td>
+                                                <td class="p-3 text-sm font-bold text-right text-primary">216.67</td>
+                                            </tr>
+                                            <tr
+                                                class="border-b border-border-light dark:border-border-dark hover:bg-background-light dark:hover:bg-background-dark transition-colors duration-200">
+                                                <td
+                                                    class="p-3 text-sm font-medium text-text-light-primary dark:text-text-dark-primary">
+                                                    Zapatos de Cuero</td>
+                                                <td
+                                                    class="p-3 text-sm text-right text-text-light-primary dark:text-text-dark-primary">
+                                                    4500.00</td>
+                                                <td
+                                                    class="p-3 text-sm text-right text-text-light-primary dark:text-text-dark-primary">
+                                                    10</td>
+                                                <td
+                                                    class="p-3 text-sm text-right text-text-light-primary dark:text-text-dark-primary">
+                                                    30%</td>
+                                                <td class="p-3 text-sm font-bold text-right text-primary">585.00</td>
+                                            </tr>
+                                            <tr
+                                                class="border-b border-border-light dark:border-border-dark hover:bg-background-light dark:hover:bg-background-dark transition-colors duration-200">
+                                                <td
+                                                    class="p-3 text-sm font-medium text-text-light-primary dark:text-text-dark-primary">
+                                                    Cinturón de Piel</td>
+                                                <td
+                                                    class="p-3 text-sm text-right text-text-light-primary dark:text-text-dark-primary">
+                                                    800.00</td>
+                                                <td
+                                                    class="p-3 text-sm text-right text-text-light-primary dark:text-text-dark-primary">
+                                                    50</td>
+                                                <td
+                                                    class="p-3 text-sm text-right text-text-light-primary dark:text-text-dark-primary">
+                                                    30%</td>
+                                                <td class="p-3 text-sm font-bold text-right text-primary">20.80</td>
+                                            </tr>
+                                            <tr
+                                                class="hover:bg-background-light dark:hover:bg-background-dark transition-colors duration-200">
+                                                <td
+                                                    class="p-3 text-sm font-medium text-text-light-primary dark:text-text-dark-primary">
+                                                    Gafas de Sol</td>
+                                                <td
+                                                    class="p-3 text-sm text-right text-text-light-primary dark:text-text-dark-primary">
+                                                    1500.00</td>
+                                                <td
+                                                    class="p-3 text-sm text-right text-text-light-primary dark:text-text-dark-primary">
+                                                    30</td>
+                                                <td
+                                                    class="p-3 text-sm text-right text-text-light-primary dark:text-text-dark-primary">
+                                                    30%</td>
+                                                <td class="p-3 text-sm font-bold text-right text-primary">65.00</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+</body>
+
+</html>
